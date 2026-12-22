@@ -9,7 +9,7 @@ A research-oriented optimization library and reproducible benchmarking environme
 The first milestone establishes:
 - a small, explicit objective-function interface;
 - immutable optimization result records;
-- a gradient-descent baseline with validated inputs and convergence diagnostics;
+- deterministic Gradient Descent and Heavy-Ball Momentum implementations with convergence diagnostics;
 - a quadratic benchmark with analytic derivatives and known minimizers;
 - unit and numerical derivative tests;
 - a reproducible Python development and CI setup.
@@ -63,7 +63,7 @@ print(result.fun)
 print(result.status)
 ```
 
-## Repository layout
+## First-order comparison experiment\n\nCompare fixed-step Gradient Descent and Heavy-Ball Momentum on positive-definite quadratic problems with controlled condition numbers:\n\n\`\`\`bash\npython experiments/scripts/compare_first_order.py\n\`\`\`\n\nThe experiment writes raw per-run CSV records (including non-converged runs) to `experiments/results/raw/first_order_comparison.csv`. See [benchmark methodology](docs/benchmarks.md) for parameter choices and interpretation cautions.\n\n## Repository layout
 
 ```text
 src/optimization_lab/   Core interfaces, algorithms, and benchmark functions
@@ -76,7 +76,7 @@ cpp/                    Selected C++ numerical backend (planned)
 ## Roadmap
 
 1. Core objective/result interfaces and deterministic baseline.
-2. First-order deterministic algorithms and convergence diagnostics.
+2. First-order deterministic algorithms and controlled quadratic comparisons.
 3. Second-order methods with safeguards.
 4. Stochastic algorithms and reproducible data objectives.
 5. Benchmark runner, raw result schemas, and analysis.
