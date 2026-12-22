@@ -7,7 +7,9 @@ import numpy as np
 from numpy.typing import NDArray
 
 Vector = NDArray[np.float64]
-OptimizationStatus = Literal["converged", "max_iterations", "non_finite"]
+OptimizationStatus = Literal[
+    "converged", "max_iterations", "non_finite", "line_search_failed"
+]
 
 
 @dataclass(frozen=True)
@@ -21,6 +23,7 @@ class OptimizationResult:
     function_evaluations: int
     gradient_evaluations: int
     status: OptimizationStatus
+    hessian_evaluations: int = 0
 
     @property
     def success(self) -> bool:
