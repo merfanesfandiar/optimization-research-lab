@@ -91,3 +91,8 @@ The project license has not yet been selected.
 ## L-BFGS
 
 L-BFGS approximates inverse-Hessian products using a bounded history of curvature pairs, requiring O(mn) memory rather than O(n²). See [L-BFGS method details](docs/algorithms/lbfgs.md).
+
+
+## Stochastic Gradient Descent
+
+The finite-sum SGD implementation supports reproducible sample-wise and mini-batch updates through the `FiniteSumObjective` protocol. It reports full-objective diagnostics and records stochastic gradient calls. See [SGD method details](docs/algorithms/sgd.md).
