@@ -1,0 +1,28 @@
+{
+  "experiment": "first_order_quadratic_comparison",
+  "description": "Fixed-step gradient descent versus heavy-ball momentum on diagonal SPD quadratics.",
+  "dimension": 20,
+  "condition_numbers": [1, 10, 100, 1000],
+  "gradient_norm_tolerance": 1e-8,
+  "max_iterations": 100000,
+  "repeats": 3,
+  "initial_point": "zero vector",
+  "known_minimizer": "all-ones vector",
+  "gradient_descent": {
+    "learning_rate": "1 / lambda_max"
+  },
+  "heavy_ball": {
+    "learning_rate": "4 / (sqrt(lambda_max) + sqrt(lambda_min))^2",
+    "momentum": "((sqrt(lambda_max) - sqrt(lambda_min)) / (sqrt(lambda_max) + sqrt(lambda_min)))^2"
+  },
+  "recorded_metrics": [
+    "status",
+    "iterations",
+    "function_evaluations",
+    "gradient_evaluations",
+    "runtime_seconds",
+    "final_gradient_norm",
+    "objective_gap"
+  ],
+  "note": "Runtime is machine- and load-dependent. Keep all runs, including non-converged runs."
+}
