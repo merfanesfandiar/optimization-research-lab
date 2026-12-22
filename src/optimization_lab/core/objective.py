@@ -26,3 +26,18 @@ class SecondOrderObjective(Objective, Protocol):
 
     def hessian(self, x: Vector) -> Matrix:
         """Evaluate the Hessian at x."""
+
+
+class FiniteSumObjective(Objective, Protocol):
+    """Finite-sum objective with mini-batch gradient support.
+
+    Represents f(x) = (1/N) * sum_i loss_i(x). sample_gradient must
+    return the arithmetic mean gradient for the supplied sample indices.
+    """
+
+    @property
+    def sample_count(self) -> int:
+        """Number of component functions or examples in the finite sum."""
+
+    def sample_gradient(self, x: Vector, indices: NDArray[np.int64]) -> Vector:
+        """Return the mean gradient over the requested sample indices."""
