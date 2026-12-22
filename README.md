@@ -9,7 +9,7 @@ A research-oriented optimization library and reproducible benchmarking environme
 The first milestone establishes:
 - a small, explicit objective-function interface;
 - immutable optimization result records;
-- deterministic Gradient Descent, Heavy-Ball Momentum, and safeguarded Damped Newton implementations with convergence diagnostics;
+- deterministic Gradient Descent, Heavy-Ball Momentum, safeguarded Damped Newton, and BFGS implementations with convergence diagnostics;
 - a quadratic benchmark with analytic derivatives and known minimizers;
 - unit and numerical derivative tests;
 - a reproducible Python development and CI setup.
@@ -63,7 +63,7 @@ print(result.fun)
 print(result.status)
 ```
 
-## Damped Newton method\n\nThe second-order implementation uses diagonal Hessian damping and Armijo backtracking. It is tested on quadratic and Rosenbrock objectives. See [Newton method details](docs/algorithms/newton.md).\n\n## First-order comparison experiment\n\nCompare fixed-step Gradient Descent and Heavy-Ball Momentum on positive-definite quadratic problems with controlled condition numbers:\n\n\`\`\`bash\npython experiments/scripts/compare_first_order.py\n\`\`\`\n\nThe experiment writes raw per-run CSV records (including non-converged runs) to `experiments/results/raw/first_order_comparison.csv`. See [benchmark methodology](docs/benchmarks.md) for parameter choices and interpretation cautions.\n\n## Repository layout
+## Damped Newton method\n\nThe second-order implementation uses diagonal Hessian damping and Armijo backtracking. It is tested on quadratic and Rosenbrock objectives. See [Newton method details](docs/algorithms/newton.md).\n\n## BFGS\n\nBFGS builds an inverse-Hessian approximation from gradient differences and uses Armijo backtracking. See [BFGS method details](docs/algorithms/bfgs.md).\n\n## First-order comparison experiment\n\nCompare fixed-step Gradient Descent and Heavy-Ball Momentum on positive-definite quadratic problems with controlled condition numbers:\n\n\`\`\`bash\npython experiments/scripts/compare_first_order.py\n\`\`\`\n\nThe experiment writes raw per-run CSV records (including non-converged runs) to `experiments/results/raw/first_order_comparison.csv`. See [benchmark methodology](docs/benchmarks.md) for parameter choices and interpretation cautions.\n\n## Repository layout
 
 ```text
 src/optimization_lab/   Core interfaces, algorithms, and benchmark functions
