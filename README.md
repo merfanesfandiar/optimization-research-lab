@@ -86,3 +86,8 @@ cpp/                    Selected C++ numerical backend (planned)
 ## License
 
 The project license has not yet been selected.
+
+
+## L-BFGS
+
+L-BFGS approximates inverse-Hessian products using a bounded history of curvature pairs, requiring O(mn) memory rather than O(n²). See [L-BFGS method details](docs/algorithms/lbfgs.md).
