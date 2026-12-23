@@ -96,3 +96,11 @@ L-BFGS approximates inverse-Hessian products using a bounded history of curvatur
 ## Stochastic Gradient Descent
 
 The finite-sum SGD implementation supports reproducible sample-wise and mini-batch updates through the `FiniteSumObjective` protocol. It reports full-objective diagnostics and records stochastic gradient calls. See [SGD method details](docs/algorithms/sgd.md).
+
+
+## Stochastic Gradient Descent with Momentum
+
+MomentumSGD adds a Heavy-Ball velocity term to the finite-sum mini-batch SGD
+implementation. It supports reproducible sampling and full-gradient endpoint
+diagnostics; setting momentum to zero reproduces SGD's update path exactly.
+See [MomentumSGD method details](docs/algorithms/momentum_sgd.md).
