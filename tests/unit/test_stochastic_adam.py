@@ -37,7 +37,7 @@ def test_full_batch_adam_reduces_least_squares_objective():
 
     assert result.fun < objective.value(initial)
     np.testing.assert_allclose(result.x, [2.5], atol=2e-3)
-    assert result.function_evaluations == result.iterations + 2
+    assert result.function_evaluations == 2
     assert result.gradient_evaluations == result.iterations + 2
 
 
