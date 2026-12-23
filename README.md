@@ -111,3 +111,10 @@ The deterministic Adam and AdamW implementations use full gradients, bias-correc
 first and second moments, and full-gradient stopping diagnostics. AdamW applies
 decoupled weight decay; plain Adam does not expose a weight-decay parameter.
 See [Adam and AdamW method details](docs/algorithms/adam.md).
+
+## Stochastic Adam and AdamW
+
+Mini-batch Adam and AdamW use seeded uniform sampling without replacement and
+full-gradient diagnostics at the initial and final points. AdamW applies
+decoupled weight decay independently of the sampled gradient. See
+[stochastic Adam and AdamW details](docs/algorithms/stochastic_adam.md).
