@@ -104,3 +104,10 @@ MomentumSGD adds a Heavy-Ball velocity term to the finite-sum mini-batch SGD
 implementation. It supports reproducible sampling and full-gradient endpoint
 diagnostics; setting momentum to zero reproduces SGD's update path exactly.
 See [MomentumSGD method details](docs/algorithms/momentum_sgd.md).
+
+## Deterministic Adam and AdamW
+
+The deterministic Adam and AdamW implementations use full gradients, bias-corrected
+first and second moments, and full-gradient stopping diagnostics. AdamW applies
+decoupled weight decay; plain Adam does not expose a weight-decay parameter.
+See [Adam and AdamW method details](docs/algorithms/adam.md).
