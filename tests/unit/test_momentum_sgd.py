@@ -39,10 +39,13 @@ def test_momentum_sgd_converges_on_full_batch_least_squares():
 
 def test_zero_momentum_matches_sgd_exactly():
     objective = LeastSquaresFiniteSum([0.0, 2.0, 4.0, 6.0, 8.0])
-    common = dict(
-        learning_rate=0.03, batch_size=2, max_iterations=80,
-        tolerance=0.0, seed=123
-    )
+    common = {
+        "learning_rate": 0.03,
+        "batch_size": 2,
+        "max_iterations": 80,
+        "tolerance": 0.0,
+        "seed": 123,
+    }
     plain = SGD(**common).minimize(objective, [9.0])
     momentum = MomentumSGD(momentum=0.0, **common).minimize(objective, [9.0])
     np.testing.assert_array_equal(momentum.x, plain.x)
